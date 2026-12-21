@@ -41,7 +41,8 @@
   background: var(--jp-layout-color2);
 }
 .lhx-row.jp-mod-selected {
-  background: var(--jp-brand-color3, var(--jp-layout-color3));
+  /* the brand colour at low opacity: readable in light and dark themes */
+  background: color-mix(in srgb, var(--jp-brand-color1) 22%, transparent);
 }
 .lhx-row:focus-visible {
   box-shadow: inset 0 0 0 1px var(--jp-brand-color1);
@@ -92,10 +93,14 @@
   font-weight: 600;
 }
 .lhx-label {
+  flex: 0 1 auto;
+  min-width: 3em;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .lhx-detail {
+  flex: 0 100 auto;  /* the type gives way long before the name does */
+  min-width: 0;
   margin-left: 6px;
   color: var(--jp-ui-font-color2);
   font-size: var(--jp-ui-font-size0);

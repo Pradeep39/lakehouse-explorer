@@ -168,7 +168,6 @@ class LakehouseTree extends Widget {
     this.node.setAttribute('role', 'tree');
     this.node.setAttribute('aria-label', 'Lakehouse catalog');
     this.node.addEventListener('click', e => this.onClick(e));
-    this.node.addEventListener('dblclick', e => this.onDblClick(e));
     this.node.addEventListener('keydown', e => this.onKey(e));
     this.node.addEventListener('contextmenu', e => {
       this.contextNode = this.nodeAt(e.target);
@@ -277,15 +276,15 @@ class LakehouseTree extends Widget {
       return;
     }
     this.select(n);
-    if (n.load) {
-      this.toggle(n);
-    }
-  }
-
-  private onDblClick(e: MouseEvent): void {
-    const n = this.nodeAt(e.target);
-    if (n && isRelation(n)) {
+    // a double-click on a table adds its cell; the browser's dblclick event can't be used, because the first click
+    // re-renders the row it was aimed at, so count the clicks instead and undo the first click's expand
+    if (e.detail === 2 && isRelation(n)) {
+      if (n.expanded) {
+        this.collapse(n);
+      }
       this.onOpen(n);
+    } else if (e.detail === 1 && n.load) {
+      this.toggle(n);
     }
   }
 

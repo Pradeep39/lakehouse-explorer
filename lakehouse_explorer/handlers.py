@@ -1,7 +1,7 @@
 """The sidebar's REST API: Trino's catalog, read as the JupyterHub user.
 
   GET lakehouse-explorer/catalogs                              {"catalogs": [...]}
-  GET lakehouse-explorer/schemas?catalog=                      {"schemas": [...]}
+  GET lakehouse-explorer/schemas?catalog=                      {"schemas": [...]} (without information_schema, system)
   GET lakehouse-explorer/tables?catalog=&schema=               {"tables": [...], "views": [...], "materialized_views": [...]}
   GET lakehouse-explorer/columns?catalog=&schema=&table=       {"columns": [{"name", "type", "partition"}]}
   GET lakehouse-explorer/preview?catalog=&schema=&table=       {"columns": [...], "rows": [[...]]} (first 100 rows)
@@ -52,7 +52,7 @@ def run(sql):
 
 def schemas(catalog):
     _, rows = run(f"SELECT schema_name FROM {ident(catalog)}.information_schema.schemata "
-                  "WHERE schema_name <> 'information_schema' ORDER BY schema_name")
+                  "WHERE schema_name NOT IN ('information_schema', 'system') ORDER BY schema_name")
     return {"schemas": [r[0] for r in rows]}
 
 
