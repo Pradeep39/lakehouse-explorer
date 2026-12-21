@@ -1,0 +1,40 @@
+{
+  "name": "lakehouse-explorer",
+  "version": "0.2.0",
+  "description": "A Lakehouse sidebar for JupyterLab: a tree of a Trino catalog",
+  "license": "MIT",
+  "author": "Pradeep39",
+  "repository": {"type": "git", "url": "https://github.com/Pradeep39/lakehouse-explorer"},
+  "keywords": ["jupyter", "jupyterlab", "jupyterlab-extension", "trino", "iceberg"],
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "style": "style/index.css",
+  "styleModule": "style/index.js",
+  "files": ["lib/**/*.{d.ts,js}", "style/*.{css,js}"],
+  "sideEffects": ["style/*.css", "style/index.js"],
+  "scripts": {
+    "build:lib": "tsc --sourceMap false",
+    "build:labextension": "jupyter labextension build .",
+    "build:prod": "jlpm clean && jlpm build:lib && jlpm build:labextension",
+    "build": "jlpm build:prod",
+    "clean": "rimraf lib tsconfig.tsbuildinfo lakehouse_explorer/labextension"
+  },
+  "dependencies": {
+    "@jupyterlab/application": "^4.0.0",
+    "@jupyterlab/apputils": "^4.0.0",
+    "@jupyterlab/coreutils": "^6.0.0",
+    "@jupyterlab/notebook": "^4.0.0",
+    "@jupyterlab/services": "^7.0.0",
+    "@jupyterlab/ui-components": "^4.0.0",
+    "@lumino/widgets": "^2.0.0"
+  },
+  "devDependencies": {
+    "@jupyterlab/builder": "^4.5.0",
+    "rimraf": "^5.0.0",
+    "typescript": "~5.5.4"
+  },
+  "jupyterlab": {
+    "extension": true,
+    "outputDir": "lakehouse_explorer/labextension"
+  }
+}

@@ -1,0 +1,43 @@
+# Build the wheel (frontend included), check that JupyterLab loads both halves, and on a v* tag attach the wheel to
+# a GitHub release: images install it from there without needing Node.js.
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Build
+        run: |
+          pip install build "jupyterlab>=4.5.6,<4.6"
+          python -m build
+          ls -l dist
+      - name: Check (a fresh JupyterLab finds the extension, the server answers)
+        run: |
+          python -m venv /tmp/v && . /tmp/v/bin/activate
+          pip install -q "jupyterlab>=4.5.6,<4.6" dist/*.whl
+          jupyter labextension list 2>&1 | tee /tmp/lab.txt
+          grep -E "lakehouse-explorer v0\.[0-9.]+ .*enabled.*OK" /tmp/lab.txt
+          jupyter server extension list 2>&1 | grep -E "lakehouse_explorer.*enabled"
+          python - <<'PY'
+          import lakehouse_explorer.handlers as h
+          assert h.ident("lake", 'a"b') == '"lake"."a""b"' and h.lit("o'k") == "'o''k'"
+          print("handlers ok, catalogs", h.CATALOGS)
+          PY
+      - uses: actions/upload-artifact@v4
+        with: {name: dist, path: dist/}
+      - name: Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "$GITHUB_REF_NAME" --notes "Install: pip install https://github.com/${{ github.repository }}/releases/download/$GITHUB_REF_NAME/$(cd dist && ls *.whl)"

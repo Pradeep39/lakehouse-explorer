@@ -1,32 +1,47 @@
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.27", "jupyterlab>=4.5,<5", "hatch-jupyter-builder>=0.9"]
 build-backend = "hatchling.build"
 
 [project]
 name = "lakehouse-explorer"
-version = "0.1.0"
-description = "Trino for jupyterlab-sql-explorer's Database sidebar, with a preset lakehouse connection"
+version = "0.2.0"
+description = "A Lakehouse sidebar for JupyterLab: a tree of a Trino catalog (schemas, tables, views, columns)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = [
-  "jupyterlab-sql-explorer==0.2.1",
-  "trino[sqlalchemy]",
   "jupyter_server>=2",
+  "trino",
 ]
 classifiers = [
   "Framework :: Jupyter",
   "Framework :: Jupyter :: JupyterLab :: 4",
   "Framework :: Jupyter :: JupyterLab :: Extensions",
+  "Framework :: Jupyter :: JupyterLab :: Extensions :: Prebuilt",
 ]
 
 [project.urls]
 Source = "https://github.com/Pradeep39/lakehouse-explorer"
 
+[tool.hatch.build.targets.sdist]
+exclude = [".github", "node_modules", "lib"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["lakehouse_explorer"]
 
-# installing the package enables the server extension (no "jupyter server extension enable" needed)
+# installing the wheel installs the frontend and enables the server extension; nothing to run afterwards
 [tool.hatch.build.targets.wheel.shared-data]
+"lakehouse_explorer/labextension" = "share/jupyter/labextensions/lakehouse-explorer"
+"install.json" = "share/jupyter/labextensions/lakehouse-explorer/install.json"
 "jupyter-config/jupyter_server_config.d/lakehouse_explorer.json" = "etc/jupyter/jupyter_server_config.d/lakehouse_explorer.json"
+
+[tool.hatch.build.hooks.jupyter-builder]
+dependencies = ["hatch-jupyter-builder>=0.9"]
+build-function = "hatch_jupyter_builder.npm_builder"
+ensured-targets = ["lakehouse_explorer/labextension/package.json", "lakehouse_explorer/labextension/static/style.js"]
+skip-if-exists = ["lakehouse_explorer/labextension/static/style.js"]
+
+[tool.hatch.build.hooks.jupyter-builder.build-kwargs]
+build_cmd = "build:prod"
+npm = ["jlpm"]

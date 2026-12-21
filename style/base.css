@@ -1,0 +1,158 @@
+/* Lakehouse sidebar: rows like JupyterLab's file browser, icons coloured per kind */
+.lhx-sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--jp-layout-color1);
+  min-width: 200px;
+}
+.lhx-toolbar {
+  flex: 0 0 auto;
+  border-bottom: var(--jp-border-width) solid var(--jp-border-color2);
+}
+.lhx-title {
+  padding: 0 8px;
+  font-size: var(--jp-ui-font-size0);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--jp-ui-font-color1);
+  line-height: 24px;
+}
+.lhx-tree {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 4px 0;
+  font-size: var(--jp-ui-font-size1);
+  color: var(--jp-ui-font-color1);
+  outline: none;
+}
+.lhx-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding-right: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  outline: none;
+}
+.lhx-row:hover {
+  background: var(--jp-layout-color2);
+}
+.lhx-row.jp-mod-selected {
+  background: var(--jp-brand-color3, var(--jp-layout-color3));
+}
+.lhx-row:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--jp-brand-color1);
+}
+.lhx-caret {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s ease;
+}
+.lhx-caret.lhx-open {
+  transform: rotate(90deg);
+}
+.lhx-caret svg {
+  width: 16px;
+  height: 16px;
+}
+.lhx-icon {
+  flex: 0 0 16px;
+  display: inline-flex;
+}
+.lhx-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.lhx-catalog .lhx-icon {
+  color: #4fb3d9;
+}
+.lhx-schema .lhx-icon {
+  color: var(--jp-brand-color1);
+}
+.lhx-table .lhx-icon {
+  color: var(--jp-success-color1);
+}
+.lhx-view .lhx-icon {
+  color: #9c6ade;
+}
+.lhx-mview .lhx-icon {
+  color: var(--jp-warn-color1);
+}
+.lhx-column .lhx-icon {
+  color: var(--jp-ui-font-color3);
+}
+.lhx-catalog .lhx-label {
+  font-weight: 600;
+}
+.lhx-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lhx-detail {
+  margin-left: 6px;
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size0);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lhx-group .lhx-detail {
+  color: var(--jp-ui-font-color3);
+}
+.lhx-column .lhx-detail {
+  font-family: var(--jp-code-font-family);
+}
+.lhx-message .lhx-label {
+  color: var(--jp-ui-font-color3);
+  font-style: italic;
+}
+.lhx-error .lhx-label,
+.lhx-preview.lhx-error {
+  color: var(--jp-error-color1);
+  font-style: normal;
+  white-space: normal;
+}
+.lhx-row.lhx-error {
+  height: auto;
+  min-height: 26px;
+  white-space: normal;
+}
+
+/* the preview tab */
+.lhx-preview {
+  overflow: auto;
+  padding: 12px 16px;
+  font-size: var(--jp-ui-font-size1);
+  color: var(--jp-ui-font-color2);
+}
+.lhx-caption {
+  margin-bottom: 8px;
+}
+.lhx-preview table {
+  border-collapse: collapse;
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  color: var(--jp-ui-font-color1);
+}
+.lhx-preview th,
+.lhx-preview td {
+  padding: 3px 10px;
+  border-bottom: var(--jp-border-width) solid var(--jp-border-color2);
+  text-align: left;
+  white-space: nowrap;
+}
+.lhx-preview th {
+  position: sticky;
+  top: 0;
+  background: var(--jp-layout-color2);
+  font-weight: 600;
+}
+.lhx-preview td.lhx-null {
+  color: var(--jp-ui-font-color3);
+}
