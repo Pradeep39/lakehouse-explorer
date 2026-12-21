@@ -16,7 +16,7 @@ v ⛁ lake
 ```
 
 * **catalog › schema › Tables / Views / Materialized Views › table › columns**, each column with its type; partition
-  columns are marked (`int · partition`). Materialized Views only shows up in schemas that have some.
+  columns carry a **P**. Materialized Views only shows up in schemas that have some.
 * **Click** a row to expand or collapse it. **Double-click** a table or view to add a `%%sql` cell below the active
   one in the notebook ([JupySQL](https://jupysql.ploomber.io)):
 

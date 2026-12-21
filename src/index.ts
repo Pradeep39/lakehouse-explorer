@@ -79,6 +79,7 @@ interface INode {
   kind: Kind;
   label: string;
   detail?: string;
+  badge?: string; // a short tag after the detail, its meaning in the row's tooltip
   catalog: string;
   schema?: string;
   table?: string;
@@ -149,7 +150,7 @@ function relationNode(parent: INode, kind: Kind, table: string): INode {
       schema: t.schema!,
       table
     });
-    return r.columns.map(c => node(t, 'column', c.name, { detail: c.partition ? `${c.type} · partition` : c.type }));
+    return r.columns.map(c => node(t, 'column', c.name, { detail: c.type, badge: c.partition ? 'P' : undefined }));
   };
   return t;
 }
@@ -399,9 +400,15 @@ class LakehouseTree extends Widget {
         detail.textContent = n.loading ? 'loading…' : n.detail!;
         row.appendChild(detail);
       }
+      if (n.badge) {
+        const badge = document.createElement('span');
+        badge.className = 'lhx-badge';
+        badge.textContent = n.badge;
+        row.appendChild(badge);
+      }
       row.title =
         n.kind === 'column'
-          ? `${n.label}: ${n.detail}`
+          ? `${n.label}: ${n.detail}${n.badge ? ' (partition column)' : ''}`
           : isRelation(n)
             ? `${n.catalog}.${qualified(n)}\nDouble-click: new %%sql cell · right-click: preview, copy`
             : n.label;

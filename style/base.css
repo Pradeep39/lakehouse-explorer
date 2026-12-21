@@ -107,6 +107,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.lhx-badge {
+  flex: 0 0 auto;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 14px;
+  color: var(--jp-warn-color1);
+  border: 1px solid var(--jp-warn-color1);
+}
 .lhx-group .lhx-detail {
   color: var(--jp-ui-font-color3);
 }
