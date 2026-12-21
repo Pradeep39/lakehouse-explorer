@@ -4,16 +4,7 @@ A **Lakehouse** sidebar for JupyterLab 4: a tree of a Trino catalog, loaded as y
 [pradeepr.cloud](https://pradeepr.cloud)'s private cloud, where the catalog is `lake`, the lakehouse's Iceberg tables
 in RustFS's REST catalog, but it works with any Trino.
 
-```
-v ⛁ lake
-  v ⛁ noaa_gold
-    v Tables                5
-        ▦ daily_by_calendar_day
-        ▦ dim_station
-          ...
-    > Views                 1
-  > ⛁ noaa_silver
-```
+<img src="docs/sidebar.png" alt="The Lakehouse sidebar: lake, schemas, Tables and Views, a table's columns with their types and partition columns" width="250">
 
 * **catalog › schema › Tables / Views / Materialized Views › table › columns**, each column with its type; partition
   columns carry a **P**. Materialized Views only shows up in schemas that have some.
